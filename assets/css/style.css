@@ -1,0 +1,269 @@
+:root {
+  --primaria: #00ff00;
+  --segundaria: #00ffff;
+  --tercearia: white;
+  --int: clamp(10px, 2vw, 20px);
+  --ext: clamp(15px, 3vw, 30px);
+  --b-angulo: 20px;
+  --sombra: 0 4px 6px black;
+  --ofuscada: blur(1px);
+}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--tercearia) rgba(0, 0, 0, 0.1);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+  background: black;
+  border: 1.125rem solid var(--tercearia);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tercearia);
+  border: 0.125rem solid var(--tercearia);
+  border-radius: 0.25rem;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--int);
+  margin: var(--ext);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--b-angulo);
+  box-shadow: var(--sombra);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: url("../images/background_mobile.jpeg");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  font-family: "VT323", "Press Start 2P";
+}
+
+.conteudo {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding: var(--int);
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--b-angulo);
+  box-shadow: var(--sombra);
+}
+
+.caixa {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: var(--ext) 0;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--int);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--segundaria);
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+form {
+  color: white;
+  flex-direction: column;
+  gap: var(--int);
+  font-size: 1rem;
+}
+
+form textarea,
+form input[type="text"] {
+  width: 100%;
+  padding: var(--int);
+  margin: 5px 0;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--b-angulo);
+  color: white;
+  font-size: 1rem;
+}
+
+form textarea::placeholder,
+form input[type="text"]::placeholder {
+  color: white;
+}
+
+form textarea:focus-visible::placeholder,
+form input[type="text"]:focus-visible::placeholder {
+  color: black;
+}
+
+form textarea:focus-visible,
+form input[type="text"]:focus-visible {
+  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.3);
+  color: black;
+}
+
+button,
+input[type="file"]::file-selector-button {
+  padding: var(--int);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--b-angulo);
+  color: white;
+  font-size: 1rem;
+}
+
+button:hover,
+input[type="file"]::file-selector-button:hover {
+  background: rgba(0, 128, 0, 0.5);
+}
+
+form button {
+  margin: var(--ext) 0;
+}
+
+ul {
+  font-size: 1rem;
+  color: white;
+}
+
+ul button {
+  margin: 0 var(--ext);
+}
+
+ul button:hover {
+  background: rgba(255, 0, 0, 0.5);
+}
+
+button[type="submit"] {
+  color: red;
+}
+
+#btn-corrigir {
+  margin: var(--ext) 0;
+}
+
+#input-arquivo {
+  font-size: 1rem;
+  color: white;
+}
+
+.questao-aluno {
+  color: white;
+}
+
+@media (min-width: 655px) and (hover: hover) and (pointer: fine) {
+  body {
+    flex-direction: row;
+    background-image: url("../images/background_desktop.jpeg");
+    background-attachment: fixed;
+    background-position: center;
+  }
+
+  header {
+    margin-left: var(--ext);
+    backdrop-filter: var(--ofuscada);
+  }
+
+  .caixa {
+    margin: 0 var(--ext);
+  }
+
+  .conteudo {
+    backdrop-filter: var(--ofuscada);
+  }
+
+  .cabecalho {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+  h3 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1200px) and (hover: none) {
+  body {
+    flex-direction: row;
+    background-image: url("../images/background_desktop.jpeg");
+    background-attachment: fixed;
+    background-position: center;
+  }
+
+  header {
+    margin-left: var(--ext);
+  }
+
+  .caixa {
+    margin: 0 var(--ext);
+  }
+
+  .conteudo {
+  }
+
+  .cabecalho {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 12rem;
+  }
+
+  h2 {
+    font-size: 9rem;
+  }
+
+  h3 {
+    font-size: 6rem;
+  }
+
+  form,
+  #input-arquivo,
+  ul,
+  button,
+  input[type="text"],
+  form textarea,
+  form input[type="text"] {
+    font-size: 3rem;
+  }
+}

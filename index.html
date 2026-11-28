@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <title>Quizzy</title>
+  </head>
+  <body>
+    <header>
+      <h1>Quizzy</h1>
+      <nav class="cabecalho">
+        <button type="button" id="btn-modo-prof">Modo Professor</button>
+        <button type="button" id="btn-modo-aluno">Modo Aluno</button>
+      </nav>
+    </header>
+    <div class="caixa">
+      <div class="conteudo">
+        <section id="tela-prof">
+          <h2>Formular pergutas</h2>
+          <form id="form-perguntas">
+            <label for="enunciado">Enunciado:</label>
+            <textarea
+              id="enunciado"
+              rows="3"
+              required
+              placeholder="Digite a pergunta aqui:"
+            ></textarea>
+            <p>Marque a altenativa correta</p>
+            <div>
+              <input type="radio" name="correta" value="0" required />
+              <input type="text" id="alt-0" required placeholder="Verdadeiro" />
+            </div>
+            <div>
+              <input type="radio" name="correta" value="1" required />
+              <input type="text" id="alt-1" required placeholder="Falso" />
+            </div>
+            <button type="submit">+ Adicionar pergunta</button>
+          </form>
+          <hr />
+          <h3>Perguntas Cadastradas</h3>
+          <ul id="lista-professor"></ul>
+          <button type="button" id="btn-exportar">
+            Baixar Arquivo (.json)
+          </button>
+        </section>
+        <section id="tela-aluno" style="display: none">
+          <h2>Responder as questões</h2>
+          <input type="file" id="input-arquivo" accept=".json" />
+          <div id="area-quiz"></div>
+          <button type="button" id="btn-corrigir" style="display: none">
+            Finalizar e Corrigir
+          </button>
+          <div id="resultado"></div>
+        </section>
+      </div>
+    </div>
+    <script src="assets/js/script.js"></script>
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget("https://vlibras.gov.br/app");
+    </script>
+  </body>
+</html>
